@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Dogs - Plateforme d'Adoption de Chiens 🐕</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&family=Tahoma:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== VARIABLES CSS ===== */
+        :root {
+            --marron-doux: #6D4C41;
+            --beige-clair: #F5F5DC;
+            --orange-chaleureux: #FF9800;
+            --blanc: #FFFFFF;
+            --gris-fonce: #263238;
+            --vert-success: #4CAF50;
+            --rouge-danger: #F44336;
+            --bleu-info: #2196F3;
+            --gris-clair: #F5F5F5;
+            --gris-moyen: #9E9E9E;
+            --ombre-legere: 0 2px 10px rgba(0,0,0,0.1);
+            --ombre-portee: 0 4px 20px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+            --radius: 8px;
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--gris-fonce);
+            background-color: var(--beige-clair);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--marron-doux);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--orange-chaleureux);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--marron-doux);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 10px 24px;
+            background-color: var(--orange-chaleureux);
+            color: var(--blanc);
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--marron-doux);
+            color: var(--blanc);
+            transform: translateY(-2px);
+            box-shadow: var(--ombre-portee);
+        }
+
+        .btn-secondary {
+            background-color: var(--marron-doux);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--orange-chaleureux);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--orange-chaleureux);
+            color: var(--orange-chaleureux);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--orange-chaleureux);
+            color: var(--blanc);
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background-color: var(--blanc);
+            box-shadow: var(--ombre-legere);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--marron-doux);
+        }
+
+        .logo i {
+            color: var(--orange-chaleureux);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gris-fonce);
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--beige-clair);
+            color: var(--marron-doux);
+        }
+
+        .nav-links a.active {
+            background-color: var(--orange-chaleureux);
+            color: var(--blanc);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--marron-doux);
+            color: var(--blanc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--marron-doux);
+            cursor: pointer;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(rgba(109, 76, 65, 0.8), rgba(109, 76, 65, 0.9)), url('https://images.unsplash.com/photo-1518717758536-85ae29035b6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--blanc);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: var(--blanc);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            padding: 80px 0;
+            background-color: var(--blanc);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--blanc);
+            border-radius: var(--radius);
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--ombre-legere);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--ombre-portee);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--orange-chaleureux);
+            margin-bottom: 20px;
+        }
+
+        /* ===== DOGS SECTION ===== */
+        .dogs-section {
+            padding: 80px 0;
+            background-color: var(--beige-clair);
+        }
+
+        .filter-section {
+            background-color: var(--blanc);
+            padding: 25px;
+            border-radius: var(--radius);
+            margin-bottom: 40px;
+            box-shadow: var(--ombre-legere);
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--marron-doux);
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .dogs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .dog-card {
+            background-color: var(--blanc);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--ombre-legere);
+            transition: var(--transition);
+        }
+
+        .dog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--ombre-portee);
+        }
+
+        .dog-image {
+            height: 200px;
+            background-color: #ddd;
+            background-image: url('https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .dog-info {
+            padding: 20px;
+        }
+
+        .dog-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .dog-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: var(--gris-moyen);
+        }
+
+        .dog-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--orange-chaleureux);
+        }
+
+        .dog-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-available {
+            background-color: #E8F5E9;
+            color: var(--vert-success);
+        }
+
+        .status-reserved {
+            background-color: #FFF3E0;
+            color: var(--orange-chaleureux);
+        }
+
+        /* ===== AUTH FORMS ===== */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .auth-modal.active {
+            display: flex;
+        }
+
+        .auth-form {
+            background-color: var(--blanc);
+            border-radius: var(--radius);
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--ombre-portee);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--gris-moyen);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .auth-tab.active {
+            color: var(--orange-chaleureux);
+            border-bottom: 3px solid var(--orange-chaleureux);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard {
+            padding: 40px 0;
+            min-height: 70vh;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+
+        .dashboard-sidebar {
+            background-color: var(--blanc);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--ombre-legere);
+        }
+
+        .dashboard-menu {
+            list-style: none;
+        }
+
+        .dashboard-menu li {
+            margin-bottom: 10px;
+        }
+
+        .dashboard-menu a {
+            display: block;
+            padding: 12px 15px;
+            border-radius: 4px;
+            color: var(--gris-fonce);
+        }
+
+        .dashboard-menu a:hover,
+        .dashboard-menu a.active {
+            background-color: var(--beige-clair);
+            color: var(--marron-doux);
+        }
+
+        .dashboard-content {
+            background-color: var(--blanc);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--ombre-legere);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: var(--beige-clair);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--orange-chaleureux);
+            margin-bottom: 10px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--marron-doux);
+            color: var(--blanc);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: var(--blanc);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--beige-clair);
+        }
+
+        .footer-links a:hover {
+            color: var(--orange-chaleureux);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--blanc);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--orange-chaleureux);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--blanc);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--ombre-portee);
+                display: none;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .user-info span {
+                display: none;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .features-grid,
+            .dogs-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .features,
+            .dogs-section {
+                padding: 60px 0;
+            }
+            
+            .auth-form {
+                padding: 30px 20px;
+            }
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-1 { margin-bottom: 10px; }
+        .mb-2 { margin-bottom: 20px; }
+        .mb-3 { margin-bottom: 30px; }
+        .mb-4 { margin-bottom: 40px; }
+        
+        .mt-1 { margin-top: 10px; }
+        .mt-2 { margin-top: 20px; }
+        .mt-3 { margin-top: 30px; }
+        .mt-4 { margin-top: 40px; }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+        }
+        
+        .alert-success {
+            background-color: #E8F5E9;
+            color: var(--vert-success);
+            border: 1px solid #C8E6C9;
+        }
+        
+        .alert-error {
+            background-color: #FFEBEE;
+            color: var(--rouge-danger);
+            border: 1px solid #FFCDD2;
+        }
+        
+        .spinner {
+            border: 3px solid rgba(0,0,0,0.1);
+            border-radius: 50%;
+            border-top: 3px solid var(--orange-chaleureux);
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>Bella Dogs</span>
+                </div>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Accueil</a></li>
+                    <li><a href="#dogs">Nos Chiens</a></li>
+                    <li><a href="#about">À Propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#dashboard" class="dashboard-link hidden">Tableau de bord</a></li>
+                </ul>
+                
+                <div class="user-menu">
+                    <div class="user-info hidden">
+                        <div class="user-avatar">JD</div>
+                        <span>Jean Dupont</span>
+                    </div>
+                    <button class="btn btn-outline" id="loginBtn">Connexion</button>
+                    <button class="btn" id="registerBtn">Inscription</button>
+                    <button class="btn btn-secondary logout-btn hidden">Déconnexion</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Donnez un foyer à un ami fidèle 🐾</h1>
+            <p>Bella Dogs connecte les amoureux des chiens avec leurs compagnons parfaits. Adoption responsable et vente éthique depuis 2024.</p>
+            <a href="#dogs" class="btn">Voir nos chiens</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="about">
+        <div class="container">
+            <h2 class="section-title">Pourquoi choisir Bella Dogs ?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Adoption Sécurisée</h3>
+                    <p>Processus d'adoption vérifié pour garantir le bien-être animal et la satisfaction des adoptants.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Chiens Suivis</h3>
+                    <p>Chaque chien bénéficie d'un suivi vétérinaire complet et d'une évaluation comportementale.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Support Continu</h3>
+                    <p>Notre équipe reste disponible pour conseiller et accompagner les nouveaux propriétaires.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dogs Section -->
+    <section class="dogs-section" id="dogs">
+        <div class="container">
+            <h2 class="section-title">Nos Chiens à l'Adoption</h2>
+            
+            <!-- Filters -->
+            <div class="filter-section">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label for="race">Race</label>
+                        <select id="race">
+                            <option value="">Toutes les races</option>
+                            <option value="labrador">Labrador</option>
+                            <option value="berger">Berger Allemand</option>
+                            <option value="golden">Golden Retriever</option>
+                            <option value="bichon">Bichon Maltais</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="age">Âge</label>
+                        <select id="age">
+                            <option value="">Tous les âges</option>
+                            <option value="0-1">Moins de 1 an</option>
+                            <option value="1-3">1 à 3 ans</option>
+                            <option value="3-7">3 à 7 ans</option>
+                            <option value="7+">7 ans et plus</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="sexe">Sexe</label>
+                        <select id="sexe">
+                            <option value="">Les deux</option>
+                            <option value="male">Mâle</option>
+                            <option value="femelle">Femelle</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="prix">Prix maximum</label>
+                        <input type="range" id="prix" min="0" max="2000" value="2000">
+                        <span id="prixValue">2000€</span>
+                    </div>
+                </div>
+                <button class="btn mt-3" id="applyFilters">Appliquer les filtres</button>
+            </div>
+            
+            <!-- Dogs Grid -->
+            <div class="dogs-grid" id="dogsContainer">
+                <!-- Dogs will be loaded dynamically here -->
+                <div class="dog-card">
+                    <div class="dog-image"></div>
+                    <div class="dog-info">
+                        <h3 class="dog-name">Max</h3>
+                        <div class="dog-details">
+                            <span>Labrador • 2 ans</span>
+                            <span class="dog-price">850€</span>
+                        </div>
+                        <p>Max est un Labrador énergique et affectueux, parfait pour une famille active.</p>
+                        <div class="dog-status status-available">Disponible</div>
+                        <button class="btn mt-2">Voir détails</button>
+                    </div>
+                </div>
+                
+                <div class="dog-card">
+                    <div class="dog-image" style="background-image: url('https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="dog-info">
+                        <h3 class="dog-name">Luna</h3>
+                        <div class="dog-details">
+                            <span>Golden Retriever • 3 ans</span>
+                            <span class="dog-price">950€</span>
+                        </div>
+                        <p>Luna est douce et calme, idéale comme premier chien. Elle adore les câlins.</p>
+                        <div class="dog-status status-reserved">Réservé</div>
+                        <button class="btn mt-2">Voir détails</button>
+                    </div>
+                </div>
+                
+                <div class="dog-card">
+                    <div class="dog-image" style="background-image: url('https://images.unsplash.com/photo-1568572933382-74d440642117?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="dog-info">
+                        <h3 class="dog-name">Rocky</h3>
+                        <div class="dog-details">
+                            <span>Berger Allemand • 4 ans</span>
+                            <span class="dog-price">750€</span>
+                        </div>
+                        <p>Rocky est un chien de travail intelligent, ayant besoin d'activités stimulantes.</p>
+                        <div class="dog-status status-available">Disponible</div>
+                        <button class="btn mt-2">Voir détails</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <button class="btn">Voir tous les chiens</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section (Hidden by default) -->
+    <section class="dashboard hidden" id="dashboardSection">
+        <div class="container">
+            <div class="dashboard-grid">
+                <div class="dashboard-sidebar">
+                    <h3>Mon Tableau de Bord</h3>
+                    <ul class="dashboard-menu">
+                        <li><a href="#" class="active" data-page="profile">Mon Profil</a></li>
+                        <li><a href="#" data-page="orders">Mes Commandes</a></li>
+                        <li><a href="#" data-page="favorites">Mes Favoris</a></li>
+                        <li><a href="#" data-page="messages">Messages</a></li>
+                        <li><a href="#" data-page="settings">Paramètres</a></li>
+                        <li class="admin-menu hidden"><a href="#" data-page="admin">Administration</a></li>
+                    </ul>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div id="dashboardContent">
+                        <h2>Bienvenue sur votre tableau de bord</h2>
+                        <p>Sélectionnez une section dans le menu de gauche.</p>
+                        
+                        <!-- Stats Grid -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value">3</div>
+                                <div>Commandes actives</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">12</div>
+                                <div>Chiens favoris</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">5</div>
+                                <div>Messages non lus</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-form">
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Connexion</button>
+                <button class="auth-tab" data-tab="register">Inscription</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-content">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn">Se connecter</button>
+                <div class="alert alert-error mt-2 hidden" id="loginError"></div>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-content hidden">
+                <div class="form-group">
+                    <label for="registerName">Nom complet</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Mot de passe</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPasswordConfirm">Confirmer le mot de passe</label>
+                    <input type="password" id="registerPasswordConfirm" required>
+                </div>
+                <button type="submit" class="btn">S'inscrire</button>
+                <div class="alert alert-error mt-2 hidden" id="registerError"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Bella Dogs</h3>
+                    <p>Plateforme d'adoption et de vente responsable de chiens. Nous connectons les amoureux des chiens avec leurs compagnons parfaits.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#dogs">Nos Chiens</a></li>
+                        <li><a href="#about">À Propos</a></li>
+                        <li><a href="#dashboard">Tableau de bord</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Rue des Chiens, 75000 Paris</li>
+                        <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                        <li><i class="fas fa-envelope"></i> contact@belladogs.fr</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 Bella Dogs. Tous droits réservés. | <a href="#">Politique de confidentialité</a> | <a href="#">Conditions d'utilisation</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== GLOBAL VARIABLES =====
+        let currentUser = null;
+        let isAdmin = false;
+        
+        // ===== DOM ELEMENTS =====
+        const authModal = document.getElementById('authModal');
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const logoutBtn = document.querySelector('.logout-btn');
+        const userInfo = document.querySelector('.user-info');
+        const dashboardLink = document.querySelector('.dashboard-link');
+        const dashboardSection = document.getElementById('dashboardSection');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const loginError = document.getElementById('loginError');
+        const registerError = document.getElementById('registerError');
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        const adminMenu = document.querySelector('.admin-menu');
+        const prixSlider = document.getElementById('prix');
+        const prixValue = document.getElementById('prixValue');
+        
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in (from localStorage)
+            checkAuthStatus();
+            
+            // Setup event listeners
+            setupEventListeners();
+        });
+        
+        // ===== AUTHENTICATION FUNCTIONS =====
+        function checkAuthStatus() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            
+            if (token && user) {
+                try {
+                    currentUser = JSON.parse(user);
+                    isAdmin = currentUser.role === 'ADMIN';
+                    updateUIForAuth();
+                } catch (e) {
+                    console.error('Error parsing user data:', e);
+                    logout();
+                }
+            }
+        }
+        
+        function updateUIForAuth() {
+            // Show user info
+            userInfo.classList.remove('hidden');
+            logoutBtn.classList.remove('hidden');
+            dashboardLink.classList.remove('hidden');
+            
+            // Hide auth buttons
+            loginBtn.classList.add('hidden');
+            registerBtn.classList.add('hidden');
+            
+            // Update user info
+            const avatar = userInfo.querySelector('.user-avatar');
+            const nameSpan = userInfo.querySelector('span');
+            
+            if (currentUser) {
+                const initials = currentUser.nom.split(' ').map(n => n[0]).join('').toUpperCase();
+                avatar.textContent = initials.substring(0, 2);
+                nameSpan.textContent = currentUser.nom;
+            }
+            
+            // Show admin menu if user is admin
+            if (isAdmin) {
+                adminMenu.classList.remove('hidden');
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            currentUser = null;
+            isAdmin = false;
+            
+            // Update UI
+            userInfo.classList.add('hidden');
+            logoutBtn.classList.add('hidden');
+            dashboardLink.classList.add('hidden');
+            adminMenu.classList.add('hidden');
+            loginBtn.classList.remove('hidden');
+            registerBtn.classList.remove('hidden');
+            
+            // Hide dashboard
+            dashboardSection.classList.add('hidden');
+            
+            // Show success message
+            showAlert('Déconnexion réussie', 'success');
+        }
+        
+        // ===== FORM HANDLING =====
+        function setupEventListeners() {
+            // Auth buttons
+            loginBtn.addEventListener('click', () => showAuthModal('login'));
+            registerBtn.addEventListener('click', () => showAuthModal('register'));
+            logoutBtn.addEventListener('click', logout);
+            
+            // Auth tabs
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabName = tab.getAttribute('data-tab');
+                    switchAuthTab(tabName);
+                });
+            });
+            
+            // Form submissions
+            loginForm.addEventListener('submit', handleLogin);
+            registerForm.addEventListener('submit', handleRegister);
+            
+            // Close modal when clicking outside
+            authModal.addEventListener('click', (e) => {
+                if (e.target === authModal) {
+                    hideAuthModal();
+                }
+            });
+            
+            // Mobile menu
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+            
+            // Dashboard menu
+            document.querySelectorAll('.dashboard-menu a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    loadDashboardPage(page);
+                    
+                    // Update active state
+                    document.querySelectorAll('.dashboard-menu a').forEach(a => a.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Dashboard link
+            dashboardLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelector('section.dashboard').scrollIntoView({ behavior: 'smooth' });
+                dashboardSection.classList.remove('hidden');
+            });
+            
+            // Navigation links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href').substring(1);
+                        const targetElement = document.getElementById(targetId);
+                        
+                        if (targetElement) {
+                            // Close mobile menu if open
+                            navLinks.classList.remove('active');
+                            
+                            // Scroll to element
+                            targetElement.scrollIntoView({ behavior: 'smooth' });
+                            
+                            // Update active nav link
+                            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+                            this.classList.add('active');
+                        }
+                    }
+                });
+            });
+            
+            // Price slider
+            if (prixSlider) {
+                prixSlider.addEventListener('input', function() {
+                    prixValue.textContent = this.value + '€';
+                });
+            }
+            
+            // Apply filters button
+            const applyFiltersBtn = document.getElementById('applyFilters');
+            if (applyFiltersBtn) {
+                applyFiltersBtn.addEventListener('click', applyDogFilters);
+            }
+            
+            // Dog card buttons
+            document.querySelectorAll('.dog-card .btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const dogName = this.closest('.dog-card').querySelector('.dog-name').textContent;
+                    showAlert(`Détails pour ${dogName} (fonctionnalité en développement)`, 'info');
+                });
+            });
+        }
+        
+        function showAuthModal(tab) {
+            authModal.classList.add('active');
+            switchAuthTab(tab);
+        }
+        
+        function hideAuthModal() {
+            authModal.classList.remove('active');
+            loginError.classList.add('hidden');
+            registerError.classList.add('hidden');
+        }
+        
+        function switchAuthTab(tabName) {
+            // Update active tab
+            authTabs.forEach(tab => {
+                if (tab.getAttribute('data-tab') === tabName) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            // Show correct form
+            if (tabName === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+            }
+        }
+        
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Basic validation
+            if (!email || !password) {
+                showAuthError('login', 'Veuillez remplir tous les champs');
+                return;
+            }
+            
+            // Simulate API call
+            showLoader('login');
+            
+            try {
+                // In a real app, this would be an API call to /api/auth/login
+                // const response = await fetch('/api/auth/login', {
+                //     method: 'POST',
+                //     headers: { 'Content-Type': 'application/json' },
+                //     body: JSON.stringify({ email, password })
+                // });
+                
+                // Simulated response for demo
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                if (email === 'admin@belladogs.fr' && password === 'admin123') {
+                    // Admin login
+                    const user = {
+                        id: 1,
+                        nom: 'Admin Bella',
+                        email: email,
+                        role: 'ADMIN'
+                    };
+                    
+                    handleSuccessfulAuth(user, 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwibmFtZSI6IkFkbWluIEJlbGxhIiwiZW1haWwiOiJhZG1pbkBicmVsbGFkb2dzLmZyIiwicm9sZSI6IkFETUlOIn0.mock-token-for-demo');
+                    
+                } else if (email === 'jean@belladogs.fr' && password === 'admin123') {
+                    // Regular user login
+                    const user = {
+                        id: 2,
+                        nom: 'Jean Dupont',
+                        email: email,
+                        role: 'USER'
+                    };
+                    
+                    handleSuccessfulAuth(user, 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwibmFtZSI6IkplYW4gRHVwb250IiwiZW1haWwiOiJqZWFuQGJyZWxsYWRvZ3MuZnIiLCJyb2xlIjoiVVNFUiJ9.mock-token-for-demo');
+                    
+                } else {
+                    // Failed login
+                    showAuthError('login', 'Email ou mot de passe incorrect');
+                }
+                
+            } catch (error) {
+                showAuthError('login', 'Erreur de connexion. Veuillez réessayer.');
+            } finally {
+                hideLoader('login');
+            }
+        }
+        
+        async function handleRegister(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
+            
+            // Validation
+            if (!name || !email || !password || !passwordConfirm) {
+                showAuthError('register', 'Veuillez remplir tous les champs');
+                return;
+            }
+            
+            if (password !== passwordConfirm) {
+                showAuthError('register', 'Les mots de passe ne correspondent pas');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showAuthError('register', 'Le mot de passe doit contenir au moins 6 caractères');
+                return;
+            }
+            
+            // Simulate API call
+            showLoader('register');
+            
+            try {
+                // In a real app, this would be an API call to /api/auth/register
+                // const response = await fetch('/api/auth/register', {
+                //     method: 'POST',
+                //     headers: { 'Content-Type': 'application/json' },
+                //     body: JSON.stringify({ nom: name, email, motDePasse: password })
+                // });
+                
+                // Simulated response for demo
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Success
+                const user = {
+                    id: Date.now(),
+                    nom: name,
+                    email: email,
+                    role: 'USER'
+                };
+                
+                handleSuccessfulAuth(user, 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NSIsIm5hbWUiOiJOb3V2ZWF1IFV0aWxpc2F0ZXVyIiwiZW1haWwiOiJ0ZXN0QGJyZWxsYWRvZ3MuZnIiLCJyb2xlIjoiVVNFUiJ9.mock-token-for-demo');
+                showAlert('Inscription réussie ! Bienvenue sur Bella Dogs.', 'success');
+                
+            } catch (error) {
+                showAuthError('register', 'Erreur d\'inscription. Veuillez réessayer.');
+            } finally {
+                hideLoader('register');
+            }
+        }
+        
+        function handleSuccessfulAuth(user, token) {
+            // Store auth data
+            localStorage.setItem('token', token);
+            localStorage.setItem('user', JSON.stringify(user));
+            
+            // Update state
+            currentUser = user;
+            isAdmin = user.role === 'ADMIN';
+            
+            // Update UI
+            updateUIForAuth();
+            hideAuthModal();
+            
+            // Clear forms
+            loginForm.reset();
+            registerForm.reset();
+            
+            // Show welcome message
+            showAlert(`Bienvenue ${user.nom} !`, 'success');
+        }
+        
+        // ===== UI HELPER FUNCTIONS =====
+        function showAuthError(formType, message) {
+            if (formType === 'login') {
+                loginError.textContent = message;
+                loginError.classList.remove('hidden');
+            } else {
+                registerError.textContent = message;
+                registerError.classList.remove('hidden');
+            }
+        }
+        
+        function showLoader(formType) {
+            const submitBtn = formType === 'login' 
+                ? loginForm.querySelector('button[type="submit"]')
+                : registerForm.querySelector('button[type="submit"]');
+            
+            submitBtn.innerHTML = '<div class="spinner"></div>';
+            submitBtn.disabled = true;
+        }
+        
+        function hideLoader(formType) {
+            const submitBtn = formType === 'login' 
+                ? loginForm.querySelector('button[type="submit"]')
+                : registerForm.querySelector('button[type="submit"]');
+            
+            submitBtn.textContent = formType === 'login' ? 'Se connecter' : 'S\'inscrire';
+            submitBtn.disabled = false;
+        }
+        
+        function showAlert(message, type = 'info') {
+            // Create alert element
+            const alertEl = document.createElement('div');
+            alertEl.className = `alert alert-${type}`;
+            alertEl.textContent = message;
+            
+            // Add to page
+            const container = document.querySelector('.container');
+            container.insertBefore(alertEl, container.firstChild);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                alertEl.remove();
+            }, 5000);
+        }
+        
+        // ===== DASHBOARD FUNCTIONS =====
+        function loadDashboardPage(page) {
+            const contentEl = document.getElementById('dashboardContent');
+            
+            // In a real app, this would fetch content from the server
+            // For demo, we'll just show some static content
+            
+            let content = '';
+            
+            switch(page) {
+                case 'profile':
+                    content = `
+                        <h2>Mon Profil</h2>
+                        <div class="form-group">
+                            <label>Nom complet</label>
+                            <input type="text" value="${currentUser.nom}" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" value="${currentUser.email}" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Téléphone</label>
+                            <input type="tel" value="+33 6 12 34 56 78">
+                        </div>
+                        <div class="form-group">
+                            <label>Adresse</label>
+                            <textarea rows="3">123 Rue des Chiens, 75000 Paris</textarea>
+                        </div>
+                        <button class="btn">Mettre à jour</button>
+                    `;
+                    break;
+                    
+                case 'orders':
+                    content = `
+                        <h2>Mes Commandes</h2>
+                        <div class="alert alert-success">
+                            <strong>Max</strong> - Labrador • Statut: <span class="status-available">En cours</span> • Date: 15/01/2024
+                        </div>
+                        <div class="alert alert-info">
+                            <strong>Luna</strong> - Golden Retriever • Statut: <span class="status-reserved">Réservé</span> • Date: 10/01/2024
+                        </div>
+                    `;
+                    break;
+                    
+                case 'admin':
+                    content = `
+                        <h2>Administration</h2>
+                        <p>Vous avez accès aux fonctionnalités d'administration.</p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value">42</div>
+                                <div>Chiens total</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">18</div>
+                                <div>Commandes ce mois</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">127</div>
+                                <div>Utilisateurs</div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="mt-3">Actions rapides</h3>
+                        <div class="mt-2">
+                            <button class="btn">Ajouter un chien</button>
+                            <button class="btn btn-secondary ml-2">Gérer les utilisateurs</button>
+                            <button class="btn btn-outline ml-2">Voir les statistiques</button>
+                        </div>
+                    `;
+                    break;
+                    
+                default:
+                    content = `
+                        <h2>${page.charAt(0).toUpperCase() + page.slice(1)}</h2>
+                        <p>Section ${page} - En développement.</p>
+                    `;
+            }
+            
+            contentEl.innerHTML = content;
+        }
+        
+        // ===== DOG FILTERS =====
+        function applyDogFilters() {
+            const race = document.getElementById('race').value;
+            const age = document.getElementById('age').value;
+            const sexe = document.getElementById('sexe').value;
+            const prix = document.getElementById('prix').value;
+            
+            // In a real app, this would make an API call to /api/chiens/filtrer
+            // For demo, we'll just show a message
+            showAlert(`Filtres appliqués: Race=${race || 'toutes'}, Âge=${age || 'tous'}, Sexe=${sexe || 'les deux'}, Prix max=${prix}€`, 'info');
+        }
+        
+        // ===== PAGE ROUTING (Simple SPA-like navigation) =====
+        function navigateTo(page) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show target section
+            const targetSection = document.getElementById(`${page}Section`);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+            
+            // Update nav links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                if (link.getAttribute('href') === `#${page}`) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+        
+        // ===== MOCK DATA FOR DEMO =====
+        // In a real application, this data would come from your Spring Boot API
+        const mockDogs = [
+            {
+                id: 1,
+                nom: "Max",
+                race: "Labrador",
+                age: 2,
+                sexe: "male",
+                prix: 850,
+                description: "Max est un Labrador énergique et affectueux, parfait pour une famille active.",
+                statut: "disponible",
+                image: "https://images.unsplash.com/photo-1568572933382-74d440642117?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 2,
+                nom: "Luna",
+                race: "Golden Retriever",
+                age: 3,
+                sexe: "femelle",
+                prix: 950,
+                description: "Luna est douce et calme, idéale comme premier chien. Elle adore les câlins.",
+                statut: "réservé",
+                image: "https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 3,
+                nom: "Rocky",
+                race: "Berger Allemand",
+                age: 4,
+                sexe: "male",
+                prix: 750,
+                description: "Rocky est un chien de travail intelligent, ayant besoin d'activités stimulantes.",
+                statut: "disponible",
+                image: "https://images.unsplash.com/photo-1568572933382-74d440642117?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+        
+        // Function to render dogs (could be expanded to use mock data)
+        function renderDogs(dogs) {
+            // Implementation for dynamically rendering dogs from data
+        }
+    </script>
+</body>
+</html>
